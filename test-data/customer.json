@@ -1,0 +1,4 @@
+{
+  "valid": { "firstName": "Anas", "lastName": "Mohamed", "postalCode": "600001" },
+  "empty": { "firstName": "", "lastName": "", "postalCode": "" }
+}
