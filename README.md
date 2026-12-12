@@ -40,9 +40,12 @@ Each automated test is named after its test case ID (for example `TC035 - Contin
 ## Project Structure
 
 ```
-.
+├── .github/
+│   └── workflows/
+│       └── playwright.yml       # Runs the suite on every push and uploads the report
 ├── docs/
-│   └── report.png
+│   ├── report.png
+│   └── SauceDemo_Test_Cases.xlsx
 ├── fixtures/
 │   └── base.ts                  # Custom fixtures (page objects, reachOverview, completeOrder)
 ├── pages/
@@ -84,8 +87,8 @@ Each automated test is named after its test case ID (for example `TC035 - Contin
 
 ```bash
 # 1. Clone the repository
-git clone <your-repository-url>
-cd <repository-folder>
+git clone https://github.com/Anasmohamedamd/saucedemo-playwright-automation.git
+cd saucedemo-playwright-automation
 
 # 2. Install dependencies
 npm install

@@ -4,13 +4,15 @@ export default defineConfig({
   testDir: './tests',
   timeout: 60_000,
   expect: { timeout: 10_000 },
-  retries: 1,
-  workers: 2,
-  reporter: [['html', { open: 'never' }]],
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 1,
+  workers: process.env.CI ? 1 : 2,
+  reporter: [['list'], ['html', { open: 'never' }]],
 
   use: {
     baseURL: 'https://www.saucedemo.com/',
     trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
   },
 
   projects: [
