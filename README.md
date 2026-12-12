@@ -1,5 +1,7 @@
 # SauceDemo Test Automation Framework
 
+![Playwright Tests](https://github.com/Anasmohamedamd/saucedemo-playwright-automation/actions/workflows/playwright.yml/badge.svg)
+
 End-to-end UI test automation for the [SauceDemo](https://www.saucedemo.com) e-commerce demo site, built with **Playwright** and **TypeScript** using the **Page Object Model**.
 
 The suite automates **50 test cases** across the full shopping flow, from login to order confirmation.
