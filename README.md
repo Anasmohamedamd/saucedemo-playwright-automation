@@ -12,6 +12,7 @@ The suite automates **50 test cases** across the full shopping flow, from login 
 - TypeScript
 - Node.js
 - Page Object Model with custom fixtures
+- GitHub Actions for CI
 - Playwright HTML reporter
 
 ## Test Coverage
@@ -37,6 +38,7 @@ Each automated test is named after its test case ID (for example `TC035 - Contin
 - **Reusable authentication:** the user logs in once in a setup project and the session is saved with `storageState`, so the other tests start already logged in.
 - **No hardcoded test data:** users, products, customer details, routes and expected messages are kept in `test-data/`.
 - **Stable waiting:** web-first assertions with auto-retry. There are no fixed `waitForTimeout` sleeps.
+- **CI pipeline:** the suite runs automatically on every push, and the report is saved as a build artifact.
 - **Traceable reports:** an HTML report with traces captured on retry.
 
 ## Project Structure
@@ -82,7 +84,7 @@ Each automated test is named after its test case ID (for example `TC035 - Contin
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) 18 or later
+- [Node.js](https://nodejs.org/) 20 or later
 - npm (comes with Node.js)
 
 ## Setup
@@ -117,6 +119,10 @@ npx playwright test tests/cart.spec.ts
 # Run one test by title
 npx playwright test -g "TC035"
 ```
+
+## Continuous Integration
+
+A GitHub Actions workflow (`.github/workflows/playwright.yml`) runs the full suite on every push and pull request to `main`. The HTML report is uploaded as a downloadable artifact on each run.
 
 ## Viewing the Report
 
